@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<messageSchema package="game" id="1" version="1" semanticVersion="1.0.0" description="Game benchmark schema">
+    <types>
+        <composite name="messageHeader" description="Standard SBE message header">
+            <type name="blockLength" primitiveType="uint16"/>
+            <type name="templateId" primitiveType="uint16"/>
+            <type name="schemaId" primitiveType="uint16"/>
+            <type name="version" primitiveType="uint16"/>
+        </composite>
+
+        <composite name="GroupSizeEncoding" description="Standard group size header">
+            <type name="blockLength" primitiveType="uint16" semanticType="blockLength"/>
+            <type name="numInGroup" primitiveType="uint8" semanticType="numInGroup"/>
+            <type name="reserved" primitiveType="uint8"/>
+        </composite>
+
+        <composite name="VarStringEncoding" description="Length prefixed UTF-8 string">
+            <type name="length" primitiveType="uint32" semanticType="Length" minValue="0" maxValue="2147483647"/>
+            <type name="varData" primitiveType="char" length="0" characterEncoding="UTF-8"/>
+        </composite>
+    </types>
+
+    <message name="Game" id="1" description="Single game payload" blockLength="32">
+        <!-- Fixed-size fields -->
+        <field name="iconWidth" id="1" type="int32"/>
+        <field name="iconHeight" id="2" type="int32"/>
+        <field name="bigIconWidth" id="3" type="int32"/>
+        <field name="bigIconHeight" id="4" type="int32"/>
+        <field name="bannerWidth" id="5" type="int32"/>
+        <field name="bannerHeight" id="6" type="int32"/>
+        <field name="flashWidth" id="7" type="int32"/>
+        <field name="flashHeight" id="8" type="int32"/>
+
+        <!-- Variable-length arrays -->
+        <group name="types" id="9" blockLength="0" dimensionType="GroupSizeEncoding">
+            <data name="value" id="1" type="VarStringEncoding"/>
+        </group>
+
+        <!-- Variable-length strings -->
+        <data name="id" id="10" type="VarStringEncoding"/>
+        <data name="name" id="11" type="VarStringEncoding"/>
+        <data name="howToPlay" id="12" type="VarStringEncoding"/>
+        <data name="description" id="13" type="VarStringEncoding"/>
+        <data name="iconUri" id="14" type="VarStringEncoding"/>
+        <data name="bigIconUri" id="15" type="VarStringEncoding"/>
+        <data name="bannerUri" id="16" type="VarStringEncoding"/>
+        <data name="flashUri" id="17" type="VarStringEncoding"/>
+        <data name="link" id="18" type="VarStringEncoding"/>
+        <data name="showWebhook" id="19" type="VarStringEncoding"/>
+        <data name="clickWebhook" id="20" type="VarStringEncoding"/>
+    </message>
+</messageSchema>

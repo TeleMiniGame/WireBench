@@ -1,0 +1,33 @@
+namespace fbs;
+
+struct Size {
+  width:int32;
+  height:int32;
+}
+
+table Image {
+  uri:string;
+  size:Size;
+}
+
+table Game {
+  id:string;
+  name:string;
+  type:[string];
+  how_to_play:string;
+  description:string;
+  icon:Image;
+  big_icon:Image;
+  banner:Image;
+  flash:Image;
+  link:string;
+  show_webhook:string;
+  click_webhook:string;
+}
+
+table GameList {
+  games:[Game];
+  total:int32;
+}
+
+root_type GameList;
